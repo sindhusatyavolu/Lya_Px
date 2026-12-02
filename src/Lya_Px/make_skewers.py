@@ -436,8 +436,8 @@ def create_skewer_class():
             if j_min_data < 0:
                 loz_cut=True
                 if j_max_data >=0:
-                    delta_fft_grid[:j_max_data]=self.delta_data[-j_min_data+1:]
-                    weight_fft_grid[:j_max_data]=self.weight_data[-j_min_data+1:]
+                    delta_fft_grid[:j_max_data+1]=self.delta_data[-j_min_data:]
+                    weight_fft_grid[:j_max_data+1]=self.weight_data[-j_min_data:]
                 #if j_max_data >= N_fft:
                 #    delta_fft_grid[:]=self.delta_data[-j_min_data+1:-j_min_data+1+N_fft]
                 #    weight_fft_grid[:]=self.weight_data[-j_min_data+1:-j_min_data+1+N_fft]  
