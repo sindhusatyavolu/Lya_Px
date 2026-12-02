@@ -465,7 +465,12 @@ def calculate_window_matrix(W_z_AM, R2_m):
             num_k = W_z_AM[:,:,m-n]*R2_m[None,None,n]
             window_matrix[:,:,m,n] = np.divide(num_k,denom[:,:,m], out=np.zeros_like(num_k), where=denom[:,:,m]>0)
     N_fft = len(R2_m)
-    window_matrix = window_matrix[:,:,:N_fft//2,:N_fft//2]
+    #window_matrix = window_matrix[:,:,:N_fft//2,:N_fft//2]
+    half =  N_fft//2
+    window_folded = window_matrix[:,:,:half,:half].copy()
+    #fold window to include negative n modes as well
+    window_folded[:,:,:,1:half] += window_matrix[:,:,:half,N_fft-1:half:-1] 
+    window_matrix = window_folded
     print('Shape of window matrix is',np.shape(window_matrix))
     
     return window_matrix
